@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="section-title">
+        Your Shopping Cart
+    </h1>
+
+    <div class="card">
+
+        <table style="width:100%; border-collapse:collapse;">
+
+            <tr style="background:#4f46e5; color:white;">
+
+                <th style="padding:15px;">Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+
+            </tr>
+
+            {% for item in cart_items %}
+
+            <tr style="text-align:center;">
+
+                <td style="padding:15px;">
+                    {{ item.product.name }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    ₹ {{ item.product.price }}
+                </td>
+
+                <td>
+                    ₹ {{ item.subtotal }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <h2 style="
+            text-align:right;
+            margin-top:30px;
+            color:#4f46e5;
+        ">
+            Total : ₹ {{ total }}
+        </h2>
+
+    </div>
+
+</div>
+
+{% endblock %}
